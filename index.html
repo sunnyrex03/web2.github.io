@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Creative Journey 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d1117; 
+            --section-bg: #161b22;
+            --accent-green: #adff2f;
+            --accent-blue: #58a6ff;
+            --text-main: #f0f6fc;
+            --text-dim: #8b949e;
+            --nav-height: 60px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            /* 인간적인 질감을 위해 미세한 노이즈 텍스처 적용 [1] */
+            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+        }
+
+        /* Navigation: 메뉴 간격을 10px로 밀도 있게 유지 */
+        header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 550px;
+            height: var(--nav-height);
+            background: rgba(22, 27, 34, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 30px; 
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'JetBrains+Mono', monospace;
+            font-weight: 700;
+            color: var(--accent-green);
+            font-size: 0.85rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 10px; /* 메뉴 사이 간격 최적화 */
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: 0.3s;
+            padding: 5px 8px;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Hero Section: 인사 멘트 유지 */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 10%;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--accent-green);
+            background: linear-gradient(transparent 70%, rgba(173, 255, 47, 0.2) 30%);
+        }
+
+        section {
+            padding: 120px 10% 80px;
+            min-height: 100vh;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            display: inline-block;
+            border-bottom: 3px solid var(--accent-blue);
+        }
+
+        /* Section 1: Future Jobs (Bento Grid) */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .bento-item {
+            background: var(--section-bg);
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .bento-item:hover {
+            transform: scale(1.02);
+            border-color: var(--accent-green);
+        }
+
+        /* Section 2: Core Competencies (요청에 따라 태그 크기 확대) */
+        .skill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .skill-tag {
+            background: rgba(88, 166, 255, 0.1);
+            color: var(--accent-blue);
+            padding: 12px 24px; /* 기존보다 크기 확대 */
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem; /* 폰트 크기 확대 */
+            border: 2px solid var(--accent-blue);
+            transition: 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent-blue);
+            color: var(--bg-color);
+        }
+
+        /* Section 3: Roadmap (요청에 따라 텍스트 및 간격 확대) */
+        .timeline {
+            border-left: 3px dashed rgba(255, 255, 255, 0.2);
+            margin-left: 20px;
+            padding-left: 40px; /* 간격 확대 */
+        }
+
+        .t-item {
+            position: relative;
+            margin-bottom: 70px; /* 아이템 간 간격 확대 */
+        }
+
+        .t-item::before {
+            content: '●';
+            position: absolute;
+            left: -53px; /* 조정된 위치 */
+            top: 2px;
+            font-size: 1.5rem;
+            color: var(--accent-green);
+            background: var(--bg-color);
+        }
+
+        .year {
+            font-family: 'JetBrains+Mono', monospace;
+            color: var(--accent-green);
+            font-size: 1.5rem; /* 연도 크기 확대 */
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .t-item p {
+            font-size: 1.15rem; /* 로드맵 설명 폰트 확대 */
+            line-height: 1.7;
+            color: var(--text-main);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            header { width: 95%; padding: 0 10px; }
+            .skill-tag { font-size: 0.95rem; padding: 8px 16px; }
+            .year { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">LOG.DEV()</div>
+        <nav>
+            <ul>
+                <li><a href="#jobs">미래 직무</a></li>
+                <li><a href="#skills">핵심 역량</a></li>
+                <li><a href="#roadmap">나의 성장</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 처음 인사 멘트 유지 -->
+    <div class="hero">
+        <h1>안녕하세요!<br>가치를 연결하는 <span>AI 오케스트레이터</span>를 꿈꾸는 미래 개발자입니다.</h1>
+        <p style="color: var(--text-dim); margin-top: 15px; font-size: 1.1rem;">단순한 코딩을 넘어, 기술에 맥락을 부여하는 일을 즐깁니다.</p>
+    </div>
+
+    <!-- Section 1 -->
+    <section id="jobs">
+        <h2>Future Jobs</h2>
+        <div class="bento-grid">
+            <div class="bento-item">
+                <h3 style="color: var(--accent-green); margin-bottom: 12px;">AI 오케스트레이터</h3>
+                <p>여러 AI 에이전트를 연결해 최적의 비즈니스 워크플로우를 설계합니다 [2, 3].</p>
+            </div>
+            <div class="bento-item">
+                <h3 style="color: var(--accent-green); margin-bottom: 12px;">AI 엔지니어</h3>
+                <p>RAG와 데이터 파이프라인을 통해 실제 서비스 가능한 지능형 모델을 구축합니다 [4, 5].</p>
+            </div>
+            <div class="bento-item">
+                <h3 style="color: var(--accent-green); margin-bottom: 12px;">피지컬 AI 전문가</h3>
+                <p>로봇, 드론 등 물리적 환경에서 스스로 판단하는 지능형 시스템을 설계합니다 [6, 7].</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: 핵심 역량 (태그 크기 확대 적용) -->
+    <section id="skills">
+        <h2>Core Competencies</h2>
+        <div class="skill-container">
+            <span class="skill-tag">CS Fundamentals</span>
+            <span class="skill-tag">AI Fluency</span>
+            <span class="skill-tag">Change Fitness</span>
+            <span class="skill-tag">Data Engineering</span>
+            <span class="skill-tag">Soft Skills</span>
+        </div>
+        <p style="margin-top: 30px; color: var(--text-dim); font-size: 1rem;">
+            * 2026년 생존 키워드인 <strong>'변화 적응력(Change Fitness)'</strong>을 핵심 가치로 삼고 있습니다 [8].
+        </p>
+    </section>
+
+    <!-- Section 3: 로드맵 (타임라인 크기 확대 적용) -->
+    <section id="roadmap">
+        <h2>My 4-Year Journey</h2>
+        <div class="timeline">
+            <div class="t-item">
+                <span class="year">2026: Foundation</span>
+                <p>전공 기초(OS, 자료구조)를 다지고 오픈소스 커뮤니티에서 협업의 가치를 배웁니다 [9].</p>
+            </div>
+            <div class="t-item">
+                <span class="year">2027: Deep Dive</span>
+                <p>생성형 AI 툴 실습 및 프롬프트 엔지니어링 역량 강화로 개인 프로젝트를 완성합니다 [10, 11].</p>
+            </div>
+            <div class="t-item">
+                <span class="year">2028: Real World</span>
+                <p>글로벌 기업 인턴십을 통해 기술 컨설팅 및 실무 환경에서의 문제 해결력을 기릅니다 [9, 12].</p>
+            </div>
+            <div class="t-item">
+                <span class="year">2029: Career Launch</span>
+                <p>성과 기반의 오케스트레이션 포트폴리오를 통해 AI 전문 엔지니어로 사회에 진출합니다 [13, 14].</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
